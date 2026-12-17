@@ -1,3 +1,12 @@
+// Birthday: Aug 6, 2000 — age is computed on load so it stays up to date.
+const getAge = () => {
+  const today = new Date();
+  let age = today.getFullYear() - 2000;
+  if (today.getMonth() < 7 || (today.getMonth() === 7 && today.getDate() < 6)) age--;
+  return age;
+};
+const age = getAge();
+
 export const translations = {
   en: {
     nav: { about: "About", skills: "Skills", contact: "Contact", github: "GitHub" },
@@ -12,7 +21,7 @@ export const translations = {
       eyebrow: "About Me",
       title: "A little about my journey",
       p1: [
-        { t: "I'm a 25-year-old " },
+        { t: `I'm a ${age}-year-old ` },
         { t: "full-stack developer", h: true },
         { t: " based in Amsterdam, Netherlands, originally from the Philippines. I hold a Bachelor's degree in Hospitality Management, majoring in Institutional Management, and completed a Web Development bootcamp at " },
         { t: "Le Wagon", h: true },
@@ -75,7 +84,7 @@ export const translations = {
       eyebrow: "Over mij",
       title: "Een beetje over mijn reis",
       p1: [
-        { t: "Ik ben een 25-jarige " },
+        { t: `Ik ben een ${age}-jarige ` },
         { t: "full-stack developer", h: true },
         { t: ", gevestigd in Amsterdam, oorspronkelijk afkomstig uit de Filipijnen. Ik heb een bachelordiploma in Hospitality Management, met een specialisatie in Institutional Management, en heb een Web Development bootcamp afgerond bij " },
         { t: "Le Wagon", h: true },
